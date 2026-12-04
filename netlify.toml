@@ -1,0 +1,4 @@
+[build.environment]
+  # Pin Python so pinned ML dependencies (torch 2.8.0, torchvision 0.23.0, etc.)
+  # resolve to available wheels. Python 3.14 has no torch 2.8.0 wheels.
+  PYTHON_VERSION = "3.12"

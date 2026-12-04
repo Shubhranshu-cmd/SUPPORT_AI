@@ -4,7 +4,8 @@ import psutil
 from datetime import datetime
 from pathlib import Path
 import uuid
-
+from fastapi import FastAPI
+ 
 from src.config import Config
 from services.faiss_store import FAISSStore, AIService
 
@@ -654,6 +655,12 @@ def detect_objects(image, model_name):
     except Exception as e:
         logger.exception("Object detection failed")
         return image, f"⚠️ Detection error: {str(e)[:98]}"
+
+app = FastAPI()
+ 
+@app.get("/")
+def read_root():
+    return {"Python": "on Vercel"}
 
 def text_to_neural_voice(text):
     """Convert text to speech using gTTS"""
